@@ -26,12 +26,12 @@
 
 ## Проверки перед PR
 
-\`\`\`bash
+```bash
 python -m py_compile nauz_bot.py
 python -m unittest discover -s tests -p "test_*.py"
 pip check
 pip-audit -r requirements.txt
-\`\`\`
+```
 
 ## Критерий готовности
 
