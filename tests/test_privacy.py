@@ -11,6 +11,8 @@ class PrivacyGuardTests(unittest.TestCase):
             "номер истории болезни 12345",
             "ФИО пациента Иванов Иван Иванович",
             "телефон пациента +7 900 000-00-00",
+            "дата рождения пациента 01.02.1980",
+            "пациент Иванов Иван Иванович",
         ]
         for text in samples:
             with self.subTest(text=text):
@@ -33,10 +35,20 @@ class PrivacyGuardTests(unittest.TestCase):
             "В клинике не хватает врачей и нужно улучшить цифровизацию.",
             "Нужно снизить время ожидания записи на приём.",
             "В организации работает 350 сотрудников.",
+            "Средняя загрузка кабинетов составляет 82 процента.",
         ]
         for text in samples:
             with self.subTest(text=text):
                 self.assertFalse(nauz_bot.contains_patient_identifiers(text))
+
+    def test_history_screening_checks_only_user_messages(self):
+        history = [
+            {"role": "assistant", "content": "Назовите свою должность."},
+            {"role": "user", "content": "Я главный врач."},
+        ]
+        self.assertFalse(nauz_bot._history_has_patient_data(history))
+        history.append({"role": "user", "content": "СНИЛС пациента"})
+        self.assertTrue(nauz_bot._history_has_patient_data(history))
 
 
 if __name__ == "__main__":
