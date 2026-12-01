@@ -53,7 +53,8 @@ jobs:
           if findings:
               print("Potential secrets detected:")
               for path, items in findings.items():
-                  print(f"- {path}: {len(items)} finding(s)")
+                  for item in items:
+                  print(f"- {path}:{item.get('line_number', '?')} ({item.get('type', 'unknown')})")
               raise SystemExit(1)
           print("No potential secrets detected in tracked files.")
           PY
