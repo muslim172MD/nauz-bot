@@ -20,21 +20,21 @@ Telegram-бот Национальной Ассоциации Управленц
 
 Требуется Python 3.11.
 
-\`\`\`bash
+```bash
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
-\`\`\`
+```
 
 Задайте секреты и **явный ID модели, разрешённой в вашем Anthropic-аккаунте**:
 
-\`\`\`bash
+```bash
 export TELEGRAM_TOKEN="..."
 export ANTHROPIC_API_KEY="..."
 export ANTHROPIC_MODEL="..."
 python nauz_bot.py
-\`\`\`
+```
 
 Не коммитьте реальные токены в GitHub. Не используйте устаревший ID модели:
 перед deployment проверьте доступность выбранной модели в Anthropic Console.
@@ -43,20 +43,20 @@ python nauz_bot.py
 
 | Переменная | Обязательная | Назначение |
 | --- | --- | --- |
-| \`TELEGRAM_TOKEN\` | да | токен Telegram-бота |
-| \`ANTHROPIC_API_KEY\` | да | API-ключ Anthropic |
-| \`ANTHROPIC_MODEL\` | да | явный ID разрешённой модели Anthropic |
-| \`SAVE_DIALOGS\` | не используется | legacy=true блокирует запуск; файловое хранение отключено |
-| \`LOG_LEVEL\` | нет | уровень логирования, по умолчанию INFO |
+| `TELEGRAM_TOKEN` | да | токен Telegram-бота |
+| `ANTHROPIC_API_KEY` | да | API-ключ Anthropic |
+| `ANTHROPIC_MODEL` | да | явный ID разрешённой модели Anthropic |
+| `SAVE_DIALOGS` | не используется | legacy=true блокирует запуск; файловое хранение отключено |
+| `LOG_LEVEL` | нет | уровень логирования, по умолчанию INFO |
 
 ## Проверки
 
-\`\`\`bash
+```bash
 python -m py_compile nauz_bot.py
 python -m unittest discover -s tests -p "test_*.py"
 pip check
 pip-audit -r requirements.txt
-\`\`\`
+```
 
 ## Приватность и безопасность
 
@@ -76,14 +76,14 @@ pip-audit -r requirements.txt
 
 ## Структура
 
-- \`nauz_bot.py\` — Telegram-приложение;
-- \`requirements.txt\` — зафиксированные зависимости;
-- \`AGENTS.md\` — правила ИИ-агентов;
-- \`tests/\` — автоматические тесты;
-- \`.github/workflows/ci.yml\` — CI, аудит зависимостей и сканирование секретов;
-- \`.github/workflows/codeql.yml\` — статический анализ;
-- \`docs/ROADMAP.md\` — целевая архитектура и этапы развития;
-- \`docs/GITHUB-SETUP.md\` — настройки репозитория и production checklist.
+- `nauz_bot.py` — Telegram-приложение;
+- `requirements.txt` — зафиксированные зависимости;
+- `AGENTS.md` — правила ИИ-агентов;
+- `tests/` — автоматические тесты;
+- `.github/workflows/ci.yml` — CI, аудит зависимостей и сканирование секретов;
+- `.github/workflows/codeql.yml` — статический анализ;
+- `docs/ROADMAP.md` — целевая архитектура и этапы развития;
+- `docs/GITHUB-SETUP.md` — настройки репозитория и production checklist.
 
 ## Рабочий процесс
 
