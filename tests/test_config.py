@@ -19,9 +19,9 @@ class ConfigurationTests(unittest.TestCase):
     def test_accepts_explicit_configuration(self):
         with patch.multiple(
             nauz_bot,
-            TELEGRAM_TOKEN="telegram-placeholder",
-            ANTHROPIC_API_KEY="anthropic-placeholder",
-            ANTHROPIC_MODEL="approved-model-id",
+            TELEGRAM_TOKEN="x",
+            ANTHROPIC_API_KEY="y",
+            ANTHROPIC_MODEL="model-id",
             SAVE_DIALOGS=False,
         ):
             nauz_bot.validate_config()
@@ -29,9 +29,9 @@ class ConfigurationTests(unittest.TestCase):
     def test_rejects_legacy_unsafe_transcript_storage(self):
         with patch.multiple(
             nauz_bot,
-            TELEGRAM_TOKEN="telegram-placeholder",
-            ANTHROPIC_API_KEY="anthropic-placeholder",
-            ANTHROPIC_MODEL="approved-model-id",
+            TELEGRAM_TOKEN="x",
+            ANTHROPIC_API_KEY="y",
+            ANTHROPIC_MODEL="model-id",
             SAVE_DIALOGS=True,
         ):
             with self.assertRaisesRegex(RuntimeError, "SAVE_DIALOGS=true"):
